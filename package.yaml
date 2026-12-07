@@ -1,0 +1,62 @@
+name: najm
+version: 0.1
+github: "hand-accident/najm"
+licence: BSD-3-Clause
+author: "hand-accident"
+copyright: "2026 hand-accident"
+extra-source-files:
+  - .gitignore
+  - README.md
+  - proof/Najm.lean
+  - CHANGELOG.md
+synopsis: Indexed effect programs
+tested-with:
+  - GHC == 9.4.8
+  - GHC == 9.6.3
+  - GHC == 9.6.6
+  - GHC == 9.10.3
+  - GHC == 9.12.4
+  - GHC == 9.14.1
+
+dependencies:
+  - base >= 4.17 && < 5
+  - mtl >= 2.2.2 && < 3
+  - profunctors >= 5.6 && < 6
+
+ghc-options:
+  - -Wall
+  - -Wcompat
+  - -Widentities
+  - -Wincomplete-record-updates
+  - -Wincomplete-uni-patterns
+  - -Wmissing-export-lists
+  - -Wmissing-home-modules
+  - -Wpartial-fields
+  - -Wredundant-constraints
+
+language: GHC2021
+
+library:
+  source-dirs: src
+
+tests:
+  najm-properties:
+    main: Main.hs
+    source-dirs: test
+    dependencies:
+      - najm
+      - mtl
+      - profunctors
+
+benchmarks:
+  najm-language-bench:
+    main: Language.hs
+    source-dirs: bench
+    other-modules: []
+    ghc-options:
+      - -O2
+      - -rtsopts
+    dependencies:
+      - najm
+      - free >= 5.2 && < 6
+      - kan-extensions >= 5.2 && < 6

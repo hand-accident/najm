@@ -1,0 +1,82 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           najm
+version:        0.1
+synopsis:       Indexed effect programs
+homepage:       https://github.com/hand-accident/najm#readme
+bug-reports:    https://github.com/hand-accident/najm/issues
+author:         hand-accident
+maintainer:     hand-accident
+copyright:      2026 hand-accident
+license:        BSD3
+license-file:   LICENSE
+build-type:     Simple
+tested-with:
+    GHC == 9.4.8
+  , GHC == 9.6.3
+  , GHC == 9.6.6
+  , GHC == 9.10.3
+  , GHC == 9.12.4
+  , GHC == 9.14.1
+extra-source-files:
+    .gitignore
+    README.md
+    proof/Najm.lean
+    CHANGELOG.md
+
+source-repository head
+  type: git
+  location: https://github.com/hand-accident/najm
+
+library
+  exposed-modules:
+      Control.Monad.Najm
+      Control.Monad.Najm.Internal.Await
+      Control.Monad.Najm.Internal.Effect
+      Control.Monad.Najm.Internal.Monad
+      Control.Monad.Najm.Internal.Najm
+      Control.Monad.Najm.Internal.Util
+  other-modules:
+      Paths_najm
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      base >=4.17 && <5
+    , mtl >=2.2.2 && <3
+    , profunctors >=5.6 && <6
+  default-language: GHC2021
+
+test-suite najm-properties
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      Paths_najm
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      base >=4.17 && <5
+    , mtl
+    , najm
+    , profunctors
+  default-language: GHC2021
+
+benchmark najm-language-bench
+  type: exitcode-stdio-1.0
+  main-is: Language.hs
+  hs-source-dirs:
+      bench
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -O2 -rtsopts
+  build-depends:
+      base >=4.17 && <5
+    , free >=5.2 && <6
+    , kan-extensions >=5.2 && <6
+    , mtl >=2.2.2 && <3
+    , najm
+    , profunctors >=5.6 && <6
+  default-language: GHC2021
